@@ -1,0 +1,44 @@
+-- Colorschemes, selectable through themery.nvim.
+-- Themery shows a picker (`:Themery`) that live-previews and persists the
+-- chosen theme across sessions.
+vim.pack.add {
+  -- Themes
+  'https://github.com/folke/tokyonight.nvim',
+  'https://github.com/bluz71/vim-moonfly-colors',
+  'https://github.com/scottmckendry/cyberdream.nvim',
+  'https://github.com/nyoom-engineering/oxocarbon.nvim',
+  'https://github.com/rktjmp/lush.nvim', -- dependency of zenbones
+  'https://github.com/zenbones-theme/zenbones.nvim',
+  'https://github.com/olivercederborg/poimandres.nvim',
+  'https://github.com/savq/melange-nvim',
+  'https://github.com/rebelot/kanagawa.nvim',
+  'https://github.com/rose-pine/neovim',
+  -- Picker
+  'https://github.com/zaldih/themery.nvim',
+}
+
+-- Theme-specific options / setup that must run before the scheme is applied.
+vim.g.zenbones_darken_comments = 45
+require('poimandres').setup {}
+
+-- A sane default until themery applies the persisted selection.
+pcall(vim.cmd.colorscheme, 'oxocarbon')
+
+require('themery').setup {
+  livePreview = true,
+  themes = {
+    { name = 'Tokyo Night', colorscheme = 'tokyonight' },
+    { name = 'Tokyo Night Storm', colorscheme = 'tokyonight-storm' },
+    { name = 'Oxocarbon', colorscheme = 'oxocarbon' },
+    { name = 'Cyberdream', colorscheme = 'cyberdream' },
+    { name = 'Moonfly', colorscheme = 'moonfly' },
+    { name = 'Zenbones', colorscheme = 'zenbones' },
+    { name = 'Poimandres', colorscheme = 'poimandres' },
+    { name = 'Melange', colorscheme = 'melange' },
+    { name = 'Kanagawa', colorscheme = 'kanagawa' },
+    { name = 'Rose Pine', colorscheme = 'rose-pine' },
+  },
+}
+
+-- Bring up the theme selector (matches the old <leader>cc colorscheme binding).
+vim.keymap.set('n', '<leader>cc', '<cmd>Themery<CR>', { desc = '[C]olor[s]cheme picker (Themery)' })
