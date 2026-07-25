@@ -16,6 +16,9 @@ require('conform').setup({
 
   formatters_by_ft = {
     lua = { 'stylua' },
+    -- Solidity: use `forge fmt` (honours each project's foundry.toml, 120 cols)
+    -- instead of the LSP's prettier-plugin-solidity default of 80.
+    solidity = { 'forge_fmt' },
     -- Web filetypes: install `prettierd` (or `prettier`) via Mason/npm and add
     -- it here, e.g. `javascript = { 'prettierd', 'prettier', stop_after_first = true }`.
     -- Until then they format via their LSP server (lsp_format = 'fallback').

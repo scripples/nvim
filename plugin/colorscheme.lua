@@ -17,6 +17,12 @@ vim.pack.add {
   'https://github.com/zaldih/themery.nvim',
 }
 
+-- Local theme repos (~/code, no remote yet): runtimepath-loaded directly.
+-- Switch to vim.pack.add URLs once they're pushed.
+vim.opt.runtimepath:prepend '~/code/hazard.nvim'
+vim.opt.runtimepath:prepend '~/code/gibson.nvim'
+vim.opt.runtimepath:prepend '~/code/arbys.nvim'
+
 -- Theme-specific options / setup that must run before the scheme is applied.
 vim.g.zenbones_darken_comments = 45
 require('poimandres').setup {}
@@ -37,6 +43,10 @@ require('themery').setup {
     { name = 'Melange', colorscheme = 'melange' },
     { name = 'Kanagawa', colorscheme = 'kanagawa' },
     { name = 'Rose Pine', colorscheme = 'rose-pine' },
+    { name = 'Hazard', colorscheme = 'hazard' },
+    { name = 'Gibson', colorscheme = 'gibson' },
+    { name = "Arby's", colorscheme = 'arbys' },
+    { name = "Arby's Dark", colorscheme = 'arbys-dark' },
   },
 }
 

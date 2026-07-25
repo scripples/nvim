@@ -3,6 +3,20 @@ require('snacks').setup {
     bigfile = { enabled = true },
     dashboard = {
       enabled = true,
+      -- Mirrors the arbys-manager login splash: half-block "WELCOME TO" over
+      -- the ANSI-shadow wordmark (same glyphs as login.rs WELCOME/WORDMARK).
+      preset = {
+        header = [[
+█ █ █ █▀▀ █   █▀▀ █▀█ █▀▄▀█ █▀▀   ▀█▀ █▀█
+▀▄▀▄▀ ██▄ █▄▄ █▄▄ █▄█ █ ▀ █ ██▄    █  █▄█
+
+ █████╗ ██████╗ ██████╗ ██╗   ██╗ ██╗ ███████╗
+██╔══██╗██╔══██╗██╔══██╗╚██╗ ██╔╝ ╚═╝ ██╔════╝
+███████║██████╔╝██████╔╝ ╚████╔╝      ███████╗
+██╔══██║██╔══██╗██╔══██╗  ╚██╔╝       ╚════██║
+██║  ██║██║  ██║██████╔╝   ██║        ███████║
+╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝    ╚═╝        ╚══════╝]],
+      },
       -- Replace the default "startup" section, which requires lazy.nvim's
       -- lazy.stats module. We use vim.pack instead, so report its plugin count.
       sections = {
@@ -12,8 +26,8 @@ require('snacks').setup {
           align = "center",
           padding = 1,
           text = {
-            { "⚡ Neovim loaded ", hl = "footer" },
-            { tostring(#vim.pack.get()) .. " plugins", hl = "special" },
+            { "🎩 We have the plugins: ", hl = "footer" },
+            { tostring(#vim.pack.get()), hl = "special" },
           },
         },
       },
