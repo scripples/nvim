@@ -13,6 +13,7 @@ vim.pack.add {
   'https://github.com/savq/melange-nvim',
   'https://github.com/rebelot/kanagawa.nvim',
   'https://github.com/rose-pine/neovim',
+  'https://github.com/jacoborus/tender.vim',
   -- Picker
   'https://github.com/zaldih/themery.nvim',
 }
@@ -47,6 +48,7 @@ require('themery').setup {
     { name = 'Gibson', colorscheme = 'gibson' },
     { name = "Arby's", colorscheme = 'arbys' },
     { name = "Arby's Dark", colorscheme = 'arbys-dark' },
+    { name = 'Tender', colorscheme = 'tender' },
   },
 }
 
