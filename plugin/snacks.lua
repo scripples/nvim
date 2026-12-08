@@ -110,7 +110,7 @@ map("n", "<leader>sR", function() Snacks.picker.resume() end, { desc = "Resume" 
 map("n", "<leader>su", function() Snacks.picker.undo() end, { desc = "Undo History" })
 map("n", "<leader>uC", function() Snacks.picker.colorschemes() end, { desc = "Colorschemes" })
 -- LSP
-map("n", "gd", function() Snacks.picker.lsp_definitions() end, { desc = "Goto Definition" })
+map("n", "gd", function() Snacks.picker.lsp_definitions({ include_current = true }) end, { desc = "Goto Definition" })
 map("n", "gD", function() Snacks.picker.lsp_declarations() end, { desc = "Goto Declaration" })
 map("n", "gr", function() Snacks.picker.lsp_references() end, { nowait = true, desc = "References" })
 map("n", "gI", function() Snacks.picker.lsp_implementations() end, { desc = "Goto Implementation" })
